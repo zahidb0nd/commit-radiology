@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-commit-radiology — Zero-dependency Git repository forensics CLI.
+commit-radiology - Zero-dependency Git repository forensics CLI.
 
 Analyzes any local Git repository to surface:
   - Churn hotspots (frequently changed + high line volume files)
@@ -307,7 +307,7 @@ def render_html(report: dict) -> str:
             alpha = 0.08 + intensity * 0.92 if val > 0 else 0.04
             heat_cells.append(
                 f'<div class="hm-cell" style="background: rgba(56, 189, 248, {alpha:.2f})" '
-                f'title="{days[d_idx]} {h_idx:02d}:00 — {val} commits"></div>'
+                f'title="{days[d_idx]} {h_idx:02d}:00 - {val} commits"></div>'
             )
 
     max_risk = max((h["risk_score"] for h in report["hotspots"]), default=1.0) or 1.0
@@ -348,7 +348,7 @@ def render_html(report: dict) -> str:
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Commit Radiology — {html.escape(report['repo'])}</title>
+<title>Commit Radiology - {html.escape(report['repo'])}</title>
 <style>
   :root {{
     --bg: #0b0f17; --card: #121826; --border: #232d42;
